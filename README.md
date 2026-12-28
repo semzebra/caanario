@@ -8,7 +8,7 @@
 
 Comunicação Aumentativa e Alternativa (CAA) em português, livre, gratuita e que funciona sem internet.
 
-**[Abrir o Caanário](https://caanario.com.br)** · [Como contribuir](CONTRIBUTING.md) · [Plano](docs/02-plano-desenvolvimento.md) · [Pesquisa](docs/01-dossie-pesquisa.md)
+**[Abrir o Caanário](https://caanario.com.br/app/)** · [Conhecer](https://caanario.com.br) · [Como contribuir](CONTRIBUTING.md) · [Plano](docs/02-plano-desenvolvimento.md) · [Pesquisa](docs/01-dossie-pesquisa.md)
 
 [![CI](https://github.com/semzebra/caanario/actions/workflows/ci.yml/badge.svg)](https://github.com/semzebra/caanario/actions/workflows/ci.yml)
 [![Licença: GPL-3.0](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-1b4b8f)](LICENSE)
@@ -27,8 +27,7 @@ O projeto nasceu para ser uma alternativa aberta a aplicativos pagos ou difícei
 família, terapeuta ou escola pode usar, copiar e melhorar.
 
 > [!IMPORTANT]
-> O Caanário está em desenvolvimento e ainda não foi validado em tablets reais nem por profissionais. Não
-> é um dispositivo médico e não substitui o acompanhamento de fonoaudiólogo(a).
+> O Caanário está em desenvolvimento e em validação. Não é um dispositivo médico e não substitui o acompanhamento de fonoaudiólogo(a).
 
 ## O que já faz
 
@@ -45,7 +44,7 @@ família, terapeuta ou escola pode usar, copiar e melhorar.
 
 ## Como usar
 
-1. Abra **<https://caanario.com.br>** no Chrome do tablet ou do celular.
+1. Abra **<https://caanario.com.br/app/>** no Chrome do tablet ou do celular.
 2. Instale: menu ⋮ → **Adicionar à tela inicial** (ou **Instalar app**).
 3. Abra pelo ícone. Depois do primeiro acesso, funciona sem internet.
 

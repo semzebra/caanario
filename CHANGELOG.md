@@ -12,6 +12,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- Página de apresentação em <https://caanario.com.br>. O app passa a ficar em <https://caanario.com.br/app/>; os dados guardados no aparelho continuam valendo.
 - Tour guiado de primeiro uso: cinco passos sobre a prancha mostram onde fica cada coisa. Dá para pular, e para rever em Sobre → Ver o tour. Quem já usava o app não vê o tour sozinho.
 - A prancha se adapta a qualquer tela: o app escolhe o formato (6, 4 ou 3 colunas, barra no alto ou controles embaixo) que dá as maiores figuras, e tamanhos, textos e espaços crescem e encolhem com a janela. Nenhum alvo de toque fica abaixo de 56 px.
 - Campos de formulário mais redondos: listas, barras deslizantes (com a parte percorrida pintada), caixas e textos.
