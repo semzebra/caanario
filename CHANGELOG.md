@@ -4,8 +4,15 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## Não lançado
 
+### Mudado
+
+- O app passa a ser publicado em <https://caanario.com.br>. Os dados ficam presos ao endereço: quem já usa deve salvar uma cópia no endereço antigo e restaurar no novo.
+- A área do adulto ganhou a página **Sobre**, com o porquê do nome e do mascote, um texto sobre a CAA e o que antes ficava em Ajustes → Aplicativo.
+- O app agora se chama **Caanário**: nome, mascote (um canário), ícones e cor principal (azul no lugar do castanho). Posições, figuras e cores das palavras não mudam. Os dados já salvos continuam no aparelho, e cópias antigas `.curio.json` podem ser restauradas; as novas saem como `.caanario.json`.
+
 ### Adicionado
 
+- Tour guiado de primeiro uso: cinco passos sobre a prancha mostram onde fica cada coisa. Dá para pular, e para rever em Sobre → Ver o tour. Quem já usava o app não vê o tour sozinho.
 - A prancha se adapta a qualquer tela: o app escolhe o formato (6, 4 ou 3 colunas, barra no alto ou controles embaixo) que dá as maiores figuras, e tamanhos, textos e espaços crescem e encolhem com a janela. Nenhum alvo de toque fica abaixo de 56 px.
 - Campos de formulário mais redondos: listas, barras deslizantes (com a parte percorrida pintada), caixas e textos.
 - A área do adulto se adapta à largura: menu ao lado ou em faixa no alto, e teclado do código em 5 ou 3 colunas.

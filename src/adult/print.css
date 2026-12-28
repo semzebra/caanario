@@ -39,7 +39,7 @@
 .print-sheet header span {
   font-size: 5mm;
   font-weight: 700;
-  color: var(--chestnut);
+  color: var(--brand);
 }
 .print-sheet footer {
   font-size: 3.2mm;

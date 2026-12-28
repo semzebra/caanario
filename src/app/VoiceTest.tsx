@@ -67,7 +67,9 @@ export function VoiceTest({ onClose }: { onClose: () => void }) {
       <header>
         <img src={symbolUrl('curio-cantando')} alt="" width={96} height={96} />
         <div>
-          <h1>curió</h1>
+          <h1 className="wordmark">
+            <span>Caa</span>nário
+          </h1>
           <p>Teste de voz do aparelho</p>
         </div>
         <div className="actions">

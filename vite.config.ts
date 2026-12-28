@@ -18,9 +18,9 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['icons/apple-touch-icon.png'],
       manifest: {
-        name: 'Curió',
-        short_name: 'Curió',
-        description: 'Cada figura ganha voz.',
+        name: 'Caanário',
+        short_name: 'Caanário',
+        description: 'Comunicar do seu jeito.',
         lang: 'pt-BR',
         start_url: './',
         scope: './',

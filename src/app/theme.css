@@ -3,7 +3,7 @@
   --mute: #55515f;
   --bg: #edf0f3;
   --line: #c9ced6;
-  --chestnut: #a4472a;
+  --brand: #1b4b8f;
   color: var(--ink);
   background: var(--bg);
   font-family: Andika, sans-serif;
@@ -29,7 +29,7 @@ header {
 }
 header h1 {
   margin: 0;
-  color: var(--chestnut);
+  color: var(--brand);
   line-height: 1;
 }
 header p {
@@ -65,7 +65,7 @@ input:focus-visible {
   padding: 0 28px;
   border: 0;
   border-radius: 16px;
-  background: var(--chestnut);
+  background: var(--brand);
   color: #fff;
   font-weight: 700;
 }
@@ -201,7 +201,7 @@ select {
 }
 input[type='checkbox'],
 input[type='radio'] {
-  accent-color: var(--chestnut);
+  accent-color: var(--brand);
 }
 input[type='range'] {
   --fill: 50%;
@@ -215,12 +215,12 @@ input[type='range'] {
 input[type='range']::-webkit-slider-runnable-track {
   height: 12px;
   border-radius: 999px;
-  background: linear-gradient(to right, var(--chestnut) var(--fill), #dde1e7 var(--fill));
+  background: linear-gradient(to right, var(--brand) var(--fill), #dde1e7 var(--fill));
 }
 input[type='range']::-moz-range-track {
   height: 12px;
   border-radius: 999px;
-  background: linear-gradient(to right, var(--chestnut) var(--fill), #dde1e7 var(--fill));
+  background: linear-gradient(to right, var(--brand) var(--fill), #dde1e7 var(--fill));
 }
 input[type='range']::-webkit-slider-thumb {
   appearance: none;
@@ -230,7 +230,7 @@ input[type='range']::-webkit-slider-thumb {
   margin-top: -10px;
   border: 4px solid #fff;
   border-radius: 50%;
-  background: var(--chestnut);
+  background: var(--brand);
   box-shadow: 0 2px 6px rgb(34 31 41 / 35%);
 }
 input[type='range']::-moz-range-thumb {
@@ -238,6 +238,14 @@ input[type='range']::-moz-range-thumb {
   height: 24px;
   border: 4px solid #fff;
   border-radius: 50%;
-  background: var(--chestnut);
+  background: var(--brand);
   box-shadow: 0 2px 6px rgb(34 31 41 / 35%);
+}
+
+/* nome do app: o CAA em destaque */
+.wordmark {
+  color: var(--ink) !important;
+}
+.wordmark span {
+  color: var(--brand);
 }

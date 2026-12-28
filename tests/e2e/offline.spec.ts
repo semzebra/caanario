@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openAdult, openSettings, recordSpeech, spoken } from './helpers';
+import { openAdult, openSettings, recordSpeech, spoken, menu } from './helpers';
 
 test.beforeEach(async ({ page }) => recordSpeech(page));
 
@@ -38,7 +38,7 @@ test('o manifesto permite instalar', async ({ page, request }) => {
   await page.goto('/');
   const href = await page.locator('link[rel="manifest"]').getAttribute('href');
   const manifest = await (await request.get(new URL(href!, page.url()).href)).json();
-  expect(manifest.name).toBe('Curió');
+  expect(manifest.name).toBe('Caanário');
   expect(manifest.icons.map((i: { sizes: string }) => i.sizes)).toContain('512x512');
   for (const icon of manifest.icons) {
     expect((await request.get(`/${icon.src}`)).ok(), icon.src).toBe(true);
@@ -67,6 +67,7 @@ test('sem voz instalada ou só com voz pela internet, o adulto é avisado', asyn
     page.getByRole('alert').filter({ hasText: 'só funcionam com internet' }),
   ).toBeVisible();
   await expect(page.getByText('Acesso Guiado').first()).toBeVisible();
+  await menu(page, 'Sobre');
   await expect(page.getByText(/Instalar no aparelho|Para instalar/)).toBeVisible();
 });
 

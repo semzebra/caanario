@@ -57,7 +57,7 @@ export function ExchangePage({ onCommit, onUndo, canUndo, onBack }: Props) {
           return response.ok ? new Uint8Array(await response.arrayBuffer()) : undefined;
         },
       });
-      const name = `curio-pranchas-${new Date().toISOString().slice(0, 10)}.obz`;
+      const name = `caanario-pranchas-${new Date().toISOString().slice(0, 10)}.obz`;
       const link = document.createElement('a');
       link.href = URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'application/zip' }));
       link.download = name;

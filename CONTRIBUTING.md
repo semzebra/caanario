@@ -1,4 +1,4 @@
-# Como contribuir com o Curió
+# Como contribuir com o Caanário
 
 Obrigado por ajudar. Não é preciso programar: observações de uso, revisão de vocabulário, desenhos e
 textos fazem muita falta.
@@ -7,7 +7,7 @@ textos fazem muita falta.
 
 | Quem | Como |
 |---|---|
-| Famílias e cuidadores | [Relatar um problema](https://github.com/semzebra/curio/issues/new/choose) ou o que a criança não entendeu |
+| Famílias e cuidadores | [Relatar um problema](https://github.com/semzebra/caanario/issues/new/choose) ou o que a criança não entendeu |
 | Fonoaudiólogos e terapeutas | Revisar [o vocabulário](src/data/vocabulary.json) e [os textos de apoio](src/data/content.ts) |
 | Designers e ilustradores | Novas figuras no mesmo traço ([design](design/README.md)) |
 | Programadores | Resolver uma issue |

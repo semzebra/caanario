@@ -76,8 +76,8 @@
 }
 .control.speak {
   width: clamp(64px, 12vw, 168px);
-  background: var(--chestnut);
-  box-shadow: 0 4px 0 #6f2c18;
+  background: var(--brand);
+  box-shadow: 0 4px 0 #0f2e5c;
   color: #fff;
   font-weight: 700;
   font-size: clamp(16px, 2vw, 22px);

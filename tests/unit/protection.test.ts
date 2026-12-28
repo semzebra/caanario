@@ -48,7 +48,7 @@ describe('registro de erros', () => {
   });
   it('apaga, e o texto para copiar leva versão e aparelho', () => {
     logError('promessa', new Error('x'), 0);
-    expect(errorsAsText(loadErrors(), '1.2.3', 'Chrome')).toContain('Curió 1.2.3\nChrome');
+    expect(errorsAsText(loadErrors(), '1.2.3', 'Chrome')).toContain('Caanário 1.2.3\nChrome');
     clearErrors();
     expect(loadErrors()).toEqual([]);
   });
@@ -61,7 +61,7 @@ describe('registro de erros', () => {
 describe('compartilhar a cópia com outra pessoa', () => {
   const at = new Date(2026, 11, 14, 9, 5).getTime();
   it('o nome do arquivo leva data e hora', () => {
-    expect(backupFileName(at)).toBe('curio-2026-12-14-0905.curio.json');
+    expect(backupFileName(at)).toBe('caanario-2026-12-14-0905.caanario.json');
   });
   it('restaurar sem mudanças soltas pergunta só pela cópia', () => {
     const question = restoreQuestion({ changedAt: at - 1000, backupAt: at - 500 }, at);

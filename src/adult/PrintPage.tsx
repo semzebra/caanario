@@ -86,7 +86,7 @@ export function PrintPage() {
               <section className="print-sheet" aria-label={`Folha: ${boardTitle(library, id)}`}>
                 <header>
                   <strong>{boardTitle(library, id)}</strong>
-                  <span>Curió</span>
+                  <span>Caanário</span>
                 </header>
                 <div className="print-grid">
                   {library.boards[id].cells.flat().map((cell, index) => {
@@ -105,7 +105,7 @@ export function PrintPage() {
                     );
                   })}
                 </div>
-                <footer>curio.semzebra.com.br</footer>
+                <footer>caanario.com.br</footer>
               </section>
             </div>
           ))}

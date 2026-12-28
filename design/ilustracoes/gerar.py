@@ -28,7 +28,8 @@ PURPLE = "#8D6BC9"
 PINK = "#F08BA8"
 BROWN = "#9A5B34"
 TAN = "#E7B66B"
-CHEST = "#A4472A"  # barriga do curió
+CANARY = "#FFC928"  # corpo do canário
+GOLD = "#F0A800"  # asa e cauda
 GREY = "#C9CCD3"
 
 
@@ -149,22 +150,27 @@ def coracao(x, y, s=1.0, f=RED):
 
 
 def curio(x=100, y=105, s=1.0, cantando=False, olho="abertos"):
-    """Mascote: curió (costas escuras, barriga castanha, marca branca na asa)."""
-    corpo = limb("M-14 56v18", ORANGE, 5) + limb("M18 56v18", ORANGE, 5)
-    corpo += p("M-44 26L-84 56L-62 62L-34 48z", "#2F2B38")
-    corpo += p("M-56 10C-56 -42 -28 -66 8 -66C44 -66 62 -40 58 -8C56 36 32 62 -4 62C-38 62 -56 44 -56 10z", "#3A3545")
-    corpo += p("M-24 14C-8 -6 38 -6 54 4C48 40 28 60 -2 60C-22 60 -34 40 -24 14z", CHEST)
-    corpo += p("M-48 0C-22 -8 2 6 6 26C-14 42 -40 36 -48 0z", "#2F2B38")
-    corpo += p("M-34 14l24 12", "none", f'style="stroke:{W}"')
-    if cantando:
-        corpo += p("M52 -40L86 -50L56 -28z", TAN) + p("M54 -24L80 -14L50 -14z", TAN)
+    """Mascote do Caanário: um canário. O nome "curio" fica porque as cópias salvas usam estes arquivos."""
+    pernas = "".join(limb(d, ORANGE, 4) for d in ("M84 160v22M84 182h-9M84 182h9", "M116 160v22M116 182h-9M116 182h9"))
+    corpo = pernas + p("M52 126L16 150q-6 8 4 11l18 1q22-6 34-20z", GOLD)
+    corpo += p("M92 48C90 30 100 18 122 18q-7 6-6 11 11-4 19 2-14 3-17 15z", CANARY)
+    corpo += p("M46 108C46 66 74 42 110 42s58 28 56 66c-2 36-28 60-62 60S46 144 46 108z", CANARY)
+    corpo += p("M82 146c10-24 46-34 76-22-8 26-30 42-56 41-8-3-16-10-20-19z", "#FFE489", 'style="stroke:none"')
+    if cantando:  # asa levantada: um gesto também comunica
+        corpo += p("M70 120C34 116 20 84 26 56q14 8 18 18 2-16 12-20 6 12 6 22 6-10 14-8 10 30 16 46-8 12-22 6z", GOLD)
     else:
-        corpo += p("M52 -38L84 -26L52 -14z", TAN)
+        corpo += p("M58 102c22-14 52-2 58 22-18 22-52 20-62-4z", GOLD)
+        corpo += p("M70 118l26 10", "none", f'style="stroke:{W}"')
+    corpo += f'<circle cx="128" cy="106" r="9" fill="{PINK}" stroke="none"/>'
     if olho == "abertos":
-        corpo += c(28, -32, 12, W) + dot(31, -32, 6)
+        corpo += c(132, 82, 12, W) + dot(135, 82, 6)
     else:
-        corpo += p("M18 -32q10 -10 20 0", "none", f'style="stroke:{W}"')
-    return g(corpo, f"translate({x} {y}) scale({s})")
+        corpo += p("M122 84q10 10 20 0", "none")
+    if cantando:
+        corpo += p("M157 82L188 72L160 96z", ORANGE) + p("M158 98L182 108L150 110z", ORANGE)
+    else:
+        corpo += p("M158 84l30 12-30 14q-8-13 0-26z", ORANGE)
+    return g(corpo, f"translate({x} {y}) scale({round(s * 0.95, 3)}) translate(-102 -100)")
 
 
 def nota(x, y, cor=PURPLE):

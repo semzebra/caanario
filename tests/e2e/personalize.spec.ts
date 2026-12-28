@@ -301,9 +301,39 @@ test('primeiro acesso escolhe quantas figuras aparecem', async ({ browser }) => 
   await button(page, 'Preparar o aparelho').click();
   await page.getByRole('button', { name: /Todas · 18/ }).click();
   await button(page, 'Continuar').click();
+  await button(page, 'Pular').click();
   await expect(page.locator('.grid .cell')).toHaveCount(18);
   await page.reload();
+  await expect(page.getByRole('dialog')).toBeHidden();
   await expect(page.locator('.grid .cell')).toHaveCount(18);
+});
+
+test('tour: aparece no primeiro uso, mostra cinco passos e pode ser revisto', async ({
+  browser,
+}) => {
+  const page = await (await browser.newContext({ baseURL: 'http://localhost:4273' })).newPage();
+  await recordSpeech(page, false);
+  await page.goto('/');
+  await button(page, 'Experimentar antes').click();
+  const tour = page.getByRole('dialog');
+  const titles = ['Toque numa figura', 'Falar e apagar', 'Pastas', 'Atividades', 'Área do adulto'];
+  for (const width of [320, 800, 1280]) {
+    await page.setViewportSize({ width, height: 700 });
+    await page.waitForTimeout(500);
+    await expect(tour).toBeInViewport({ ratio: 1 });
+  }
+  for (const [i, title] of titles.entries()) {
+    await expect(tour.getByRole('heading', { name: title })).toBeVisible();
+    await expect(tour.getByText(`${i + 1} de 5`)).toBeVisible();
+    await button(page, i < 4 ? 'Próximo' : 'Começar').click();
+  }
+  await expect(tour).toBeHidden();
+  await openAdult(page);
+  await menu(page, 'Sobre');
+  await button(page, 'Ver o tour').click();
+  await expect(tour).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(tour).toBeHidden();
 });
 
 test('frase grande, rotina, apoios e atividades abrem e voltam', async ({ page }) => {
@@ -363,7 +393,7 @@ test('código e área do adulto cabem em qualquer largura', async ({ page }) => 
   await typeCode(page);
   for (const width of [320, 360, 480, 640, 700, 820, 1024, 1280]) {
     await page.setViewportSize({ width, height: 800 });
-    for (const name of ['Início', 'Prancha', 'Rotina', 'Progresso', 'Ajustes']) {
+    for (const name of ['Início', 'Prancha', 'Rotina', 'Progresso', 'Ajustes', 'Sobre']) {
       await menu(page, name);
       expect(await outside(), `${name} em ${width}`).toEqual([]);
     }
@@ -471,15 +501,15 @@ test('imprimir: uma folha A4 por prancha, e o PDF tem uma página para cada', as
   expect(await home.locator('.cell').count()).toBeGreaterThan(before);
 });
 
-test('ajustes: o adulto pode procurar versão nova, e o app mostra o resultado', async ({
-  page,
-}) => {
+test('sobre: o adulto pode procurar versão nova, e o app mostra o resultado', async ({ page }) => {
   await recordSpeech(page);
   await page.goto('/');
-  await openSettings(page);
+  await openAdult(page);
+  await menu(page, 'Sobre');
+  await expect(page.getByRole('heading', { name: 'Por que Caanário' })).toBeVisible();
   await page.getByRole('button', { name: 'Procurar atualização' }).click();
   await expect(page.getByText(/Você está na versão mais recente/)).toBeVisible();
-  await expect(page.getByText('Há uma versão nova do Curió.')).toBeHidden();
+  await expect(page.getByText('Há uma versão nova do Caanário.')).toBeHidden();
 });
 
 test('lembrete: depois de mudar a prancha, o app pede uma cópia e some ao salvar', async ({
@@ -537,7 +567,7 @@ test('enviar cópia abre o compartilhamento e conta como cópia guardada', async
     () => (window as unknown as { shared: { name: string; size: number }[] }).shared,
   );
   expect(shared).toHaveLength(1);
-  expect(shared[0].name).toMatch(/^curio-\d{4}-\d{2}-\d{2}-\d{4}\.curio\.json$/);
+  expect(shared[0].name).toMatch(/^caanario-\d{4}-\d{2}-\d{2}-\d{4}\.caanario\.json$/);
   expect(shared[0].size).toBeGreaterThan(1000);
 });
 

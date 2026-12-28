@@ -3,6 +3,7 @@ import { Activities, type Activity } from '../activities/Activities';
 import { Find } from '../activities/Find';
 import { Match } from '../activities/Match';
 import { Sing } from '../activities/Sing';
+import { AboutPage } from '../adult/AboutPage';
 import { AdultShell, type AdultPage } from '../adult/AdultShell';
 import { BoardEditor } from '../adult/BoardEditor';
 import { BoardSearch } from '../adult/BoardSearch';
@@ -30,6 +31,7 @@ import { loadCalm, saveCalm, type Calm as CalmConfig } from '../data/calm';
 import { loadRoutine, saveRoutine, type Routine } from '../data/routine';
 import { loadSettings, saveSettings, type Settings } from '../data/settings';
 import { useStore } from '../data/store';
+import { Tour } from '../onboarding/Tour';
 import { Welcome } from '../onboarding/Welcome';
 import { stopSpeaking } from '../speech/say';
 import { Agenda } from '../supports/Agenda';
@@ -91,11 +93,12 @@ export function App() {
   const [sentence, setSentence] = useState<Sentence>([]);
   const [message, setMessage] = useState('');
   const [sub, setSub] = useState<'themes' | 'exchange'>();
+  const [tour, setTour] = useState(false);
 
   if (!store.state)
     return (
       <p className="opening" role="status">
-        Abrindo o Curió…
+        Abrindo o Caanário…
       </p>
     );
   const { library, media, dates, history, canSave, problem } = store.state;
@@ -173,7 +176,7 @@ export function App() {
     const file = shareableFile(text, name);
     if (!file) return saveBackup();
     try {
-      await navigator.share({ files: [file], title: 'Cópia do Curió' });
+      await navigator.share({ files: [file], title: 'Cópia do Caanário' });
     } catch (error) {
       // desistir da janela de compartilhar não é erro
       if (error instanceof DOMException && error.name === 'AbortError') return;
@@ -224,6 +227,7 @@ export function App() {
             }
             localStorage.setItem(WELCOMED, '1');
             setWelcome(false);
+            setTour(true);
           }}
         />
       );
@@ -231,13 +235,20 @@ export function App() {
     switch (screen) {
       case 'board':
         return (
-          <BoardScreen
-            sentence={sentence}
-            onSentence={setSentence}
-            onAdult={() => askCode('home', 'board')}
-            onMenu={() => go('menu')}
-            onFullSentence={() => go('full')}
-          />
+          <>
+            <div inert={tour}>
+              <BoardScreen
+                sentence={sentence}
+                onSentence={setSentence}
+                onAdult={() => askCode('home', 'board')}
+                onMenu={() => go('menu')}
+                onFullSentence={() => go('full')}
+              />
+            </div>
+            {tour && (
+              <Tour locked={settings.menuButton === 'hidden'} onClose={() => setTour(false)} />
+            )}
+          </>
         );
       case 'menu':
         return <Menu onOpen={go} onAdult={() => askCode('home', 'menu')} onBack={toBoard} />;
@@ -384,6 +395,14 @@ export function App() {
           <PrintPage />
         ) : page === 'progress' ? (
           <ProgressPage />
+        ) : page === 'about' ? (
+          <AboutPage
+            onChange={change}
+            onTour={() => {
+              toBoard();
+              setTour(true);
+            }}
+          />
         ) : (
           <SettingsScreen
             settings={settings}

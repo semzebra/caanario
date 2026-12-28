@@ -161,7 +161,7 @@
   margin: 0;
   font-size: calc(40 * var(--u));
   font-weight: 700;
-  color: var(--chestnut);
+  color: var(--brand);
 }
 .pain .line .line,
 .pain .column .line {

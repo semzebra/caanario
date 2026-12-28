@@ -1,6 +1,6 @@
 # Código de conduta
 
-O Curió existe para dar voz a crianças. Quem participa deve contribuir para um ambiente seguro e
+O Caanário existe para dar voz a crianças. Quem participa deve contribuir para um ambiente seguro e
 acolhedor para famílias, profissionais, pessoas autistas e pessoas com deficiência.
 
 ## Esperamos
@@ -20,7 +20,7 @@ acolhedor para famílias, profissionais, pessoas autistas e pessoas com deficiê
 
 ## Como relatar
 
-Use o [relato privado do repositório](https://github.com/semzebra/curio/security/advisories/new) e
+Use o [relato privado do repositório](https://github.com/semzebra/caanario/security/advisories/new) e
 comece o título com "Conduta". Só os mantenedores têm acesso. Eles podem editar ou remover
 conteúdo e bloquear quem descumprir estas regras, preservando a identidade de quem relatou.
 

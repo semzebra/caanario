@@ -40,7 +40,7 @@ export function clearErrors() {
 
 export function errorsAsText(errors: LoggedError[], version: string, agent: string): string {
   const lines = errors.map((e) => `${new Date(e.at).toISOString()} [${e.where}] ${e.message}`);
-  return [`Curió ${version}`, agent, '', ...lines].join('\n');
+  return [`Caanário ${version}`, agent, '', ...lines].join('\n');
 }
 
 /** Pega o que escapa de qualquer tela. */

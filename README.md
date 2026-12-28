@@ -1,25 +1,25 @@
 <div align="center">
 
-<img src="public/symbols/curio-cantando.svg" alt="Curió, um passarinho cantando" width="180">
+<img src="public/symbols/curio-cantando.svg" alt="Caanário, um passarinho cantando" width="180">
 
-# Curió
+# Caanário
 
 **Cada figura ganha voz.**
 
 Comunicação Aumentativa e Alternativa (CAA) em português, livre, gratuita e que funciona sem internet.
 
-**[Abrir o Curió](https://curio.semzebra.com.br)** · [Como contribuir](CONTRIBUTING.md) · [Plano](docs/02-plano-desenvolvimento.md) · [Pesquisa](docs/01-dossie-pesquisa.md)
+**[Abrir o Caanário](https://caanario.com.br)** · [Como contribuir](CONTRIBUTING.md) · [Plano](docs/02-plano-desenvolvimento.md) · [Pesquisa](docs/01-dossie-pesquisa.md)
 
-[![CI](https://github.com/semzebra/curio/actions/workflows/ci.yml/badge.svg)](https://github.com/semzebra/curio/actions/workflows/ci.yml)
-[![Licença: GPL-3.0](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-a4472a)](LICENSE)
+[![CI](https://github.com/semzebra/caanario/actions/workflows/ci.yml/badge.svg)](https://github.com/semzebra/caanario/actions/workflows/ci.yml)
+[![Licença: GPL-3.0](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-1b4b8f)](LICENSE)
 
-<img src="docs/img/prancha.png" alt="Prancha do Curió com 18 figuras coloridas, barra de frase e botão Falar" width="820">
+<img src="docs/img/prancha.png" alt="Prancha do Caanário com 18 figuras coloridas, barra de frase e botão Falar" width="820">
 
 </div>
 
 ## Para que serve
 
-Muitas crianças, entre elas várias autistas, ainda não falam ou falam pouco. No Curió elas tocam numa
+Muitas crianças, entre elas várias autistas, ainda não falam ou falam pouco. No Caanário elas tocam numa
 figura, ouvem a palavra, montam frases e mostram o que querem ou sentem. Ouvir a palavra a cada toque
 também apoia o treino da fala.
 
@@ -27,7 +27,7 @@ O projeto nasceu para ser uma alternativa aberta a aplicativos pagos ou difícei
 família, terapeuta ou escola pode usar, copiar e melhorar.
 
 > [!IMPORTANT]
-> O Curió está em desenvolvimento e ainda não foi validado em tablets reais nem por profissionais. Não
+> O Caanário está em desenvolvimento e ainda não foi validado em tablets reais nem por profissionais. Não
 > é um dispositivo médico e não substitui o acompanhamento de fonoaudiólogo(a).
 
 ## O que já faz
@@ -45,7 +45,7 @@ família, terapeuta ou escola pode usar, copiar e melhorar.
 
 ## Como usar
 
-1. Abra **<https://curio.semzebra.com.br>** no Chrome do tablet ou do celular.
+1. Abra **<https://caanario.com.br>** no Chrome do tablet ou do celular.
 2. Instale: menu ⋮ → **Adicionar à tela inicial** (ou **Instalar app**).
 3. Abra pelo ícone. Depois do primeiro acesso, funciona sem internet.
 
@@ -70,8 +70,8 @@ Requer [Node.js](https://nodejs.org) 22.12 ou mais novo e, para os testes de nav
 Chrome.
 
 ```bash
-git clone https://github.com/semzebra/curio.git
-cd curio
+git clone https://github.com/semzebra/caanario.git
+cd caanario
 npm ci
 npm run dev
 ```
@@ -108,7 +108,7 @@ Em outro terminal, `adb reverse tcp:4173 tcp:4173` e abra `http://localhost:4173
 ## Publicação
 
 Todo push ou pull request passa por `npm run check`. Quando o commit está na `main` e tudo passa, o
-GitHub Actions publica exatamente o build testado em <https://curio.semzebra.com.br> (veja
+GitHub Actions publica exatamente o build testado em <https://caanario.com.br> (veja
 [ci.yml](.github/workflows/ci.yml)). Quem já usa o app recebe a versão nova depois de fechá-lo por
 completo; ela nunca troca no meio do uso.
 

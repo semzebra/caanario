@@ -1,4 +1,4 @@
-# Design do Curió
+# Design do Caanário
 
 - **Mockups:** gerados por `telas/gerar_telas.py` (o quadro visual é privado dos mantenedores).
 - **Ilustrações originais:** `ilustracoes/` (60 SVG). Para regenerar: `python3 gerar.py`. Licença: GPL-3.0.
