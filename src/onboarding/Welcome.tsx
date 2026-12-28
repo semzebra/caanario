@@ -13,10 +13,12 @@ export function Welcome({ onDone }: Props) {
   if (step === 'welcome') {
     return (
       <main className="welcome">
-        <img src={symbolUrl('curio-cantando')} alt="Curió, o mascote, cantando" />
+        <img src={symbolUrl('curio-cantando')} alt="Caanário, o mascote, cantando" />
         <div>
-          <h1>curió</h1>
-          <p className="slogan">Cada figura ganha voz.</p>
+          <h1 className="wordmark">
+            <span>Caa</span>nário
+          </h1>
+          <p className="slogan">Comunicar do seu jeito.</p>
           <p className="note">
             Funciona sem internet, sem conta e sem anúncios. O que você cadastrar fica neste
             aparelho.

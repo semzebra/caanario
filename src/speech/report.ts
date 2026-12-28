@@ -26,7 +26,7 @@ export function buildReport(input: {
 }): string {
   const median = medianDelay(input.attempts);
   return [
-    `Curió ${input.version} · teste de voz`,
+    `Caanário ${input.version} · teste de voz`,
     `Aparelho: ${input.device}`,
     `Tela: ${input.screen}`,
     `Vozes em português: ${input.voices.length}`,

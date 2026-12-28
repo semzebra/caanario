@@ -22,7 +22,7 @@
   margin: 0;
   font-size: 88px;
   line-height: 1;
-  color: var(--chestnut);
+  color: var(--brand);
 }
 .welcome p {
   margin: 0;
@@ -77,7 +77,7 @@
   background: #fff;
 }
 .option-card[aria-pressed='true'] {
-  border-color: var(--chestnut);
+  border-color: var(--brand);
 }
 .option-card strong {
   font-size: 26px;

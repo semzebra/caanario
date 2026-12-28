@@ -3,14 +3,14 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Curió: comunicação alternativa aberta, offline, em português",
+  "description": "Caanário: comunicação alternativa aberta, offline, em português",
   "license": "GPL-3.0-only",
-  "homepage": "https://curio.semzebra.com.br",
+  "homepage": "https://caanario.com.br",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/semzebra/curio.git"
+    "url": "git+https://github.com/semzebra/caanario.git"
   },
-  "bugs": "https://github.com/semzebra/curio/issues",
+  "bugs": "https://github.com/semzebra/caanario/issues",
   "engines": {
     "node": ">=22.12"
   },

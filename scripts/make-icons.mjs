@@ -16,7 +16,7 @@ const page = await browser.newPage();
 for (const [name, size, scale] of icons) {
   await page.setViewportSize({ width: size, height: size });
   await page.setContent(
-    `<body style="margin:0;display:grid;place-items:center;height:${size}px;background:#fff1d6">
+    `<body style="margin:0;display:grid;place-items:center;height:${size}px;background:#1b4b8f">
        <img src="${data}" width="${size * scale}" height="${size * scale}">
      </body>`,
   );

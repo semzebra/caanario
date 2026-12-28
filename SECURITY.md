@@ -3,13 +3,13 @@
 ## Como relatar
 
 Não abra uma issue pública. Use o
-[relato privado de vulnerabilidade](https://github.com/semzebra/curio/security/advisories/new) e conte
+[relato privado de vulnerabilidade](https://github.com/semzebra/caanario/security/advisories/new) e conte
 o que acontece, como reproduzir e qual o impacto. Responderemos assim que possível; o projeto é mantido
 por voluntários.
 
 ## Versões
 
-Só a versão publicada em <https://curio.semzebra.com.br>, a partir da `main`, recebe correções.
+Só a versão publicada em <https://caanario.com.br>, a partir da `main`, recebe correções.
 
 ## O que mais nos preocupa
 

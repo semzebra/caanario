@@ -7,7 +7,7 @@ export function UpdateNotice() {
   return (
     <div className="update-notice" role="status">
       <p>
-        <strong>Há uma versão nova do Curió.</strong> Seus dados continuam no aparelho. O app vai
+        <strong>Há uma versão nova do Caanário.</strong> Seus dados continuam no aparelho. O app vai
         recarregar.
       </p>
       <button type="button" className="primary" onClick={applyUpdate}>

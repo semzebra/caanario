@@ -4,7 +4,7 @@ import type { BackupDates } from '../data/db';
 import { UpdateNotice } from './UpdateNotice';
 import { backupReminder } from './backupInfo';
 
-export type AdultPage = 'home' | 'board' | 'routine' | 'print' | 'progress' | 'settings';
+export type AdultPage = 'home' | 'board' | 'routine' | 'print' | 'progress' | 'settings' | 'about';
 
 const MENU: { id: AdultPage; name: string }[] = [
   { id: 'home', name: 'Início' },
@@ -13,6 +13,7 @@ const MENU: { id: AdultPage; name: string }[] = [
   { id: 'print', name: 'Imprimir' },
   { id: 'progress', name: 'Progresso' },
   { id: 'settings', name: 'Ajustes' },
+  { id: 'about', name: 'Sobre' },
 ];
 
 type Props = {
@@ -44,7 +45,9 @@ export function AdultShell({
       <nav aria-label="Área do adulto">
         <div className="brand">
           <img src={symbolUrl('curio')} alt="" />
-          <span>curió</span>
+          <span className="wordmark">
+            <span>Caa</span>nário
+          </span>
         </div>
         {MENU.map((item) => (
           <button
@@ -78,7 +81,7 @@ export function AdultShell({
           <div className="warning backup-reminder" role="status">
             <p>
               {backupReminder(dates, Date.now()) === 'never'
-                ? 'Você já personalizou o Curió, mas ainda não guardou uma cópia. Se o aparelho quebrar ou for trocado, as figuras e vozes se perdem.'
+                ? 'Você já personalizou o Caanário, mas ainda não guardou uma cópia. Se o aparelho quebrar ou for trocado, as figuras e vozes se perdem.'
                 : 'A última cópia tem mais de uma semana e há mudanças que ela não leva.'}
             </p>
             <button type="button" className="outline" onClick={onSaveBackup}>

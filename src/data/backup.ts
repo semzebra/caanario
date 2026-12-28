@@ -58,12 +58,12 @@ export async function encodeBackup(
 
 /** Lança um erro com mensagem para o adulto se o arquivo não servir. */
 export function decodeBackup(text: string): Backup {
-  const invalid = new Error('Este arquivo não é uma cópia do Curió ou está danificado.');
+  const invalid = new Error('Este arquivo não é uma cópia do Caanário ou está danificado.');
   try {
     const data = JSON.parse(text);
     if (data?.app !== 'curio') throw invalid;
     if (data.format !== FORMAT) {
-      throw new Error('Esta cópia foi feita por outra versão do Curió. Atualize o aplicativo.');
+      throw new Error('Esta cópia foi feita por outra versão do Caanário. Atualize o aplicativo.');
     }
     const library = parseLibrary(data.library);
     if (!library || typeof data.createdAt !== 'number') throw invalid;
@@ -85,7 +85,7 @@ export function decodeBackup(text: string): Backup {
       calm: parseCalm(data.calm),
     };
   } catch (error) {
-    if (error instanceof Error && error.message.includes('Curió')) throw error;
+    if (error instanceof Error && error.message.includes('Caanário')) throw error;
     throw invalid;
   }
 }

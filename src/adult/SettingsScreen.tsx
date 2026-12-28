@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { showAll, showStarter, type Library } from '../data/library';
 import { HOLD_OPTIONS, REPEAT_OPTIONS, type MenuButton, type Settings } from '../data/settings';
-import { isApple } from '../pwa/platform';
-import { useAppStatus, useUpdate } from '../pwa/status';
 import { clearErrors, errorsAsText, loadErrors } from '../data/errors';
 import { say } from '../speech/say';
 import { useVoice } from '../speech/useVoice';
@@ -28,8 +26,6 @@ export function SettingsScreen({ settings, onChange, onCommit, onVoiceTest }: Pr
   const atStart =
     hiddenHome.length === starter.length && starter.every((id) => hiddenHome.includes(id));
   const { voices, voice, status: voiceState } = useVoice(settings.voiceURI);
-  const status = useAppStatus();
-  const { update, checkUpdate, applyUpdate } = useUpdate();
   const [errors, setErrors] = useState(loadErrors);
   const [copied, setCopied] = useState('');
 
@@ -164,7 +160,7 @@ export function SettingsScreen({ settings, onChange, onCommit, onVoiceTest }: Pr
       </section>
 
       <section>
-        <h2>Manter a criança no Curió</h2>
+        <h2>Manter a criança no Caanário</h2>
         <p>
           Num celular, uma ligação ou uma notificação tira a criança do app. Fixe a tela e ligue o
           “Não perturbe” antes de entregar o aparelho.
@@ -174,72 +170,14 @@ export function SettingsScreen({ settings, onChange, onCommit, onVoiceTest }: Pr
         <ol>
           <li>Abra Configurações e procure por “fixar tela” ou “fixar apps”.</li>
           <li>Ative a opção e, se houver, a de pedir o PIN para soltar.</li>
-          <li>Abra o Curió, abra a lista de apps recentes, toque no ícone e escolha “Fixar”.</li>
+          <li>Abra o Caanário, abra a lista de apps recentes, toque no ícone e escolha “Fixar”.</li>
         </ol>
         <h3>iPhone e iPad</h3>
         <ol>
           <li>Abra Ajustes, Acessibilidade, Acesso Guiado, e ligue o Acesso Guiado.</li>
           <li>Defina um código para sair.</li>
-          <li>Com o Curió aberto, clique três vezes no botão lateral e toque em “Iniciar”.</li>
+          <li>Com o Caanário aberto, clique três vezes no botão lateral e toque em “Iniciar”.</li>
         </ol>
-      </section>
-
-      <section>
-        <h2>Aplicativo</h2>
-        <p>
-          Software livre, licença GPL-3.0.{' '}
-          <a href="https://github.com/semzebra/curio" target="_blank" rel="noreferrer">
-            Código-fonte e contribuições
-          </a>
-        </p>
-        <p>
-          Versão {__APP_VERSION__} ·{' '}
-          {status.offlineReady ? 'pronto para usar sem internet' : 'preparando uso sem internet'} ·{' '}
-          {status.persisted ? 'dados protegidos' : 'dados ainda não protegidos'}
-        </p>
-        <p className="muted" role="status">
-          {update.ready
-            ? 'Há uma versão nova pronta para entrar.'
-            : update.checking
-              ? 'Procurando versão nova…'
-              : update.checkedAt
-                ? `Você está na versão mais recente. Última busca às ${new Date(update.checkedAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.`
-                : 'O app procura versão nova sozinho quando há internet.'}
-        </p>
-        <div className="row">
-          {update.ready ? (
-            <button type="button" className="primary" onClick={applyUpdate}>
-              Atualizar agora
-            </button>
-          ) : (
-            <button type="button" disabled={update.checking} onClick={checkUpdate}>
-              Procurar atualização
-            </button>
-          )}
-        </div>
-        {!status.installed && !status.install && (
-          <p>
-            Para instalar:{' '}
-            {isApple()
-              ? 'abra no Safari, toque em Compartilhar e em “Adicionar à Tela de Início”.'
-              : 'no Chrome, toque no menu ⋮ e em “Instalar app” ou “Adicionar à tela inicial”.'}{' '}
-            O primeiro acesso baixa cerca de 1 MB; depois, funciona sem internet.
-          </p>
-        )}
-        <div className="row">
-          {status.install && (
-            <button type="button" onClick={status.install}>
-              Instalar no aparelho
-            </button>
-          )}
-          <button type="button" onClick={() => onChange({ pin: '' })}>
-            Trocar código
-          </button>
-        </div>
-        <p>
-          Se o código for trocado, o novo será pedido na próxima vez que a área do adulto for
-          aberta.
-        </p>
       </section>
 
       <section>

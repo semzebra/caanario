@@ -23,10 +23,10 @@ export const backupMegabytes = (blobs: { size: number }[]) =>
 
 const two = (n: number) => String(n).padStart(2, '0');
 
-/** curio-2026-12-14-1430.curio.json: a data e a hora dizem qual cópia é a mais nova. */
+/** caanario-2026-12-14-1430.caanario.json: a data e a hora dizem qual cópia é a mais nova. */
 export function backupFileName(at: number): string {
   const d = new Date(at);
-  return `curio-${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}-${two(d.getHours())}${two(d.getMinutes())}.curio.json`;
+  return `caanario-${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}-${two(d.getHours())}${two(d.getMinutes())}.caanario.json`;
 }
 
 /** O que perguntar antes de trocar o conteúdo do aparelho por uma cópia. */
@@ -62,7 +62,8 @@ export function shareableFile(text: string, name: string): File | undefined {
 }
 
 export const canShareBackup = () =>
-  shareableFile('{}', 'curio.curio.json') !== undefined && typeof navigator.share === 'function';
+  shareableFile('{}', 'caanario.caanario.json') !== undefined &&
+  typeof navigator.share === 'function';
 
 export const formatDate = (time: number) =>
   new Date(time).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });

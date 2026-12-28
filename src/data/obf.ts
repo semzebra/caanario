@@ -600,7 +600,7 @@ export type ImportResult = {
 type ImportOptions = {
   /** prancha onde a pasta nova vai ficar */
   host: string;
-  /** nomes de desenho que o Curió conhece */
+  /** nomes de desenho que o Caanário conhece */
   knownSymbols: ReadonlySet<string>;
   /** gera ids (injetável para testes) */
   newId?: () => string;
@@ -608,7 +608,7 @@ type ImportOptions = {
 
 /**
  * Põe o conteúdo do arquivo numa pasta nova, sem sobrescrever nem empurrar nada.
- * O que não cabe (grade maior, nível de pasta demais, ações que o Curió não tem,
+ * O que não cabe (grade maior, nível de pasta demais, ações que o Caanário não tem,
  * links para a internet) fica de fora e entra no relatório.
  */
 export function importPackage(
@@ -682,7 +682,7 @@ export function importPackage(
         const label = source.label || '(sem nome)';
         const out = (reason: string) => leftOut.push({ label, board: board.name, reason });
         if (r >= ROWS || c >= COLUMNS) return out('não cabe na grade de 6 × 3');
-        if (source.action) return out('é uma ação que o Curió não tem');
+        if (source.action) return out('é uma ação que o Caanário não tem');
         if (!source.label && !source.image) return;
         let folder: string | undefined;
         if (source.link) {
