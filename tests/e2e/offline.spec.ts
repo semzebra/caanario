@@ -7,7 +7,7 @@ test('abre a prancha e fala sem internet', async ({ page, context }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
 
-  await page.goto('/');
+  await page.goto('./');
   await page.evaluate(() => navigator.serviceWorker.ready);
 
   await context.setOffline(true);
@@ -27,7 +27,7 @@ test('abre a prancha e fala sem internet', async ({ page, context }) => {
 });
 
 test('o teste de voz continua disponível nos ajustes', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await openSettings(page);
   await page.getByRole('button', { name: 'Teste de voz e relatório' }).click();
   await page.getByRole('button', { name: 'água' }).click();
@@ -35,13 +35,16 @@ test('o teste de voz continua disponível nos ajustes', async ({ page }) => {
 });
 
 test('o manifesto permite instalar', async ({ page, request }) => {
-  await page.goto('/');
+  await page.goto('./');
   const href = await page.locator('link[rel="manifest"]').getAttribute('href');
   const manifest = await (await request.get(new URL(href!, page.url()).href)).json();
   expect(manifest.name).toBe('Caanário');
   expect(manifest.icons.map((i: { sizes: string }) => i.sizes)).toContain('512x512');
   for (const icon of manifest.icons) {
-    expect((await request.get(`/${icon.src}`)).ok(), icon.src).toBe(true);
+    expect(
+      (await request.get(new URL(icon.src, new URL(href!, page.url())).href)).ok(),
+      icon.src,
+    ).toBe(true);
   }
 });
 
@@ -49,7 +52,7 @@ test('navegador antigo vê um aviso em vez de tela em branco', async ({ page }) 
   await page.addInitScript(() =>
     Object.defineProperty(window, 'structuredClone', { value: undefined }),
   );
-  await page.goto('/');
+  await page.goto('./');
   await expect(
     page.getByRole('heading', { name: /precisa de um navegador mais novo/ }),
   ).toBeVisible();
@@ -61,7 +64,7 @@ test('sem voz instalada ou só com voz pela internet, o adulto é avisado', asyn
     const online = [{ name: 'pt online', lang: 'pt-BR', localService: false, voiceURI: 'pt' }];
     window.speechSynthesis.getVoices = () => online as SpeechSynthesisVoice[];
   });
-  await page.goto('/');
+  await page.goto('./');
   await openSettings(page);
   await expect(
     page.getByRole('alert').filter({ hasText: 'só funcionam com internet' }),
@@ -82,7 +85,7 @@ test('sem conseguir abrir os dados, a criança tem a prancha e o adulto pode ten
       return open(...args);
     };
   });
-  await page.goto('/');
+  await page.goto('./');
   // a criança já pode falar
   await expect(page.getByRole('button', { name: 'Falar a frase' })).toBeVisible();
   await openAdult(page);
@@ -98,7 +101,7 @@ test('sem conseguir abrir os dados, a criança tem a prancha e o adulto pode ten
 });
 
 test('os temas entram e todos os desenhos aparecem sem internet', async ({ page, context }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.evaluate(() => navigator.serviceWorker.ready);
   await context.setOffline(true);
   await page.reload();

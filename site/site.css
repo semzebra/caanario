@@ -1,0 +1,148 @@
+@font-face {
+  font-family: 'Andika';
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/andika-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Andika';
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/andika-latin-700-normal.woff2') format('woff2');
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #edf0f3;
+  color: #221f29;
+  font:
+    18px/1.55 'Andika',
+    sans-serif;
+}
+img {
+  max-width: 100%;
+}
+a {
+  color: #1b4b8f;
+}
+header,
+main,
+footer {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px 20px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #221f29;
+  text-decoration: none;
+}
+.wordmark b {
+  color: #1b4b8f;
+}
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  line-height: 1.15;
+}
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+}
+h3 {
+  margin: 0;
+}
+section {
+  margin: 48px 0;
+  scroll-margin-top: 16px;
+}
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-top: 24px;
+}
+.hero .bird {
+  width: min(34%, 300px);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 16px;
+  background: #1b4b8f;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.button.small {
+  padding: 8px 18px;
+}
+.note {
+  color: #5d5969;
+}
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid #cbd0d8;
+  border-radius: 20px;
+}
+.cards,
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+.cards > div,
+.warning {
+  padding: 20px;
+  border: 2px solid #cbd0d8;
+  border-radius: 20px;
+  background: #fff;
+}
+.cards h2 {
+  font-size: 1.15rem;
+}
+.cards p,
+.warning p,
+figure {
+  margin: 0;
+}
+figcaption {
+  margin-top: 8px;
+  text-align: center;
+}
+footer {
+  color: #5d5969;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .hero {
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+  .hero .bird {
+    width: 180px;
+  }
+}

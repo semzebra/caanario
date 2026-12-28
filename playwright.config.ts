@@ -5,7 +5,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   use: {
-    baseURL: 'http://localhost:4273',
+    baseURL: 'http://localhost:4273/app/',
     // usa o Google Chrome já instalado; o tamanho é o do tablet de referência
     channel: 'chrome',
     viewport: { width: 1280, height: 800 },

@@ -42,7 +42,7 @@ async function addFigure(page: Page, label: string) {
 
 test.beforeEach(async ({ page }) => {
   await recordSpeech(page);
-  await page.goto('/');
+  await page.goto('./');
 });
 
 test('figura nova com foto e voz aparece na prancha e continua depois de reabrir', async ({
@@ -67,9 +67,11 @@ test('cópia de segurança restaura em outro aparelho', async ({ page, browser }
   const file = await (await download).path();
   await expect(page.getByText('Há mudanças que ainda não estão')).toHaveCount(0);
 
-  const other = await (await browser.newContext({ baseURL: 'http://localhost:4273' })).newPage();
+  const other = await (
+    await browser.newContext({ baseURL: 'http://localhost:4273/app/' })
+  ).newPage();
   await recordSpeech(other);
-  await other.goto('/');
+  await other.goto('./');
   await openAdult(other);
   other.on('dialog', (dialog) => void dialog.accept());
   await other.getByLabel('Restaurar cópia').setInputFiles(file);
@@ -249,9 +251,11 @@ test('pasta dentro de pasta: cria, põe uma figura, fala, desfaz e a cópia rest
   const download = page.waitForEvent('download');
   await button(page, 'Salvar cópia').click();
   const file = await (await download).path();
-  const other = await (await browser.newContext({ baseURL: 'http://localhost:4273' })).newPage();
+  const other = await (
+    await browser.newContext({ baseURL: 'http://localhost:4273/app/' })
+  ).newPage();
   await recordSpeech(other);
-  await other.goto('/');
+  await other.goto('./');
   await openAdult(other);
   other.on('dialog', (dialog) => void dialog.accept());
   await other.getByLabel('Restaurar cópia').setInputFiles(file);
@@ -295,9 +299,11 @@ test('leva uma figura de uma prancha para outra', async ({ page }) => {
 });
 
 test('primeiro acesso escolhe quantas figuras aparecem', async ({ browser }) => {
-  const page = await (await browser.newContext({ baseURL: 'http://localhost:4273' })).newPage();
+  const page = await (
+    await browser.newContext({ baseURL: 'http://localhost:4273/app/' })
+  ).newPage();
   await recordSpeech(page, false);
-  await page.goto('/');
+  await page.goto('./');
   await button(page, 'Preparar o aparelho').click();
   await page.getByRole('button', { name: /Todas · 18/ }).click();
   await button(page, 'Continuar').click();
@@ -308,12 +314,41 @@ test('primeiro acesso escolhe quantas figuras aparecem', async ({ browser }) => 
   await expect(page.locator('.grid .cell')).toHaveCount(18);
 });
 
+test('boas-vindas cabem em telas estreitas', async ({ browser }) => {
+  const page = await (
+    await browser.newContext({ baseURL: 'http://localhost:4273/app/' })
+  ).newPage();
+  await recordSpeech(page, false);
+  await page.goto('./');
+  const overflow = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('main, main *')]
+        .filter((el) => {
+          const box = el.getBoundingClientRect();
+          return (
+            box.right > innerWidth + 1 ||
+            (el.scrollWidth > el.clientWidth + 1 && box.width > 0 && el.tagName === 'H1')
+          );
+        })
+        .map((el) => `${el.tagName}.${el.className}`),
+    );
+  for (const step of ['boas-vindas', 'escolha']) {
+    if (step === 'escolha') await button(page, 'Preparar o aparelho').click();
+    for (const width of [240, 320, 360, 412, 640, 800, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      expect(await overflow(), `${step} em ${width}`).toEqual([]);
+    }
+  }
+});
+
 test('tour: aparece no primeiro uso, mostra cinco passos e pode ser revisto', async ({
   browser,
 }) => {
-  const page = await (await browser.newContext({ baseURL: 'http://localhost:4273' })).newPage();
+  const page = await (
+    await browser.newContext({ baseURL: 'http://localhost:4273/app/' })
+  ).newPage();
   await recordSpeech(page, false);
-  await page.goto('/');
+  await page.goto('./');
   await button(page, 'Experimentar antes').click();
   const tour = page.getByRole('dialog');
   const titles = ['Toque numa figura', 'Falar e apagar', 'Pastas', 'Atividades', 'Área do adulto'];
@@ -431,13 +466,13 @@ test('as telas da criança cabem no celular, em pé e deitado', async ({ page })
       /onde dói/i,
       /brincar/i,
     ]) {
-      await page.goto('/');
+      await page.goto('./');
       await button(page, 'Atividades').click();
       if (item === undefined) await check('menu', `${width}×${height}`);
       await page.getByRole('button', { name: item }).click();
       await check(String(item), `${width}×${height}`);
     }
-    await page.goto('/');
+    await page.goto('./');
     await button(page, 'Atividades').click();
     await check('menu', `${width}×${height}`);
   }
@@ -503,7 +538,7 @@ test('imprimir: uma folha A4 por prancha, e o PDF tem uma página para cada', as
 
 test('sobre: o adulto pode procurar versão nova, e o app mostra o resultado', async ({ page }) => {
   await recordSpeech(page);
-  await page.goto('/');
+  await page.goto('./');
   await openAdult(page);
   await menu(page, 'Sobre');
   await expect(page.getByRole('heading', { name: 'Por que Caanário' })).toBeVisible();
@@ -516,7 +551,7 @@ test('lembrete: depois de mudar a prancha, o app pede uma cópia e some ao salva
   page,
 }) => {
   await recordSpeech(page);
-  await page.goto('/');
+  await page.goto('./');
   await openAdult(page);
   await menu(page, 'Prancha');
   await expect(page.getByText(/ainda não guardou uma cópia/)).toBeHidden();
@@ -534,7 +569,7 @@ test('lembrete: depois de mudar a prancha, o app pede uma cópia e some ao salva
 
 test('Ajustes mostra os problemas registrados e deixa apagar', async ({ page }) => {
   await recordSpeech(page);
-  await page.goto('/');
+  await page.goto('./');
   await page.evaluate(() =>
     window.dispatchEvent(new ErrorEvent('error', { error: new Error('falha de teste') })),
   );
@@ -554,7 +589,7 @@ test('enviar cópia abre o compartilhamento e conta como cópia guardada', async
       for (const file of data?.files ?? []) shared.push({ name: file.name, size: file.size });
     };
   });
-  await page.goto('/');
+  await page.goto('./');
   await openAdult(page);
   await menu(page, 'Prancha');
   await act(page, 'quero', 'Esconder');
@@ -574,7 +609,7 @@ test('enviar cópia abre o compartilhamento e conta como cópia guardada', async
 test('sem compartilhamento no aparelho, só há Salvar cópia', async ({ page }) => {
   await recordSpeech(page);
   await page.addInitScript(() => Object.assign(navigator, { canShare: undefined }));
-  await page.goto('/');
+  await page.goto('./');
   await openAdult(page);
   await expect(button(page, 'Salvar cópia')).toBeVisible();
   await expect(button(page, 'Enviar cópia')).toBeHidden();
@@ -582,7 +617,7 @@ test('sem compartilhamento no aparelho, só há Salvar cópia', async ({ page })
 
 test('restaurar avisa quando o aparelho tem mudanças fora de qualquer cópia', async ({ page }) => {
   await recordSpeech(page);
-  await page.goto('/');
+  await page.goto('./');
   await openAdult(page);
   const download = page.waitForEvent('download');
   await button(page, 'Salvar cópia').click();

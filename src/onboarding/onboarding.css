@@ -5,11 +5,11 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 60px;
+  gap: clamp(16px, 5vw, 60px);
   background: #fff;
 }
 .welcome > img {
-  width: min(440px, 34vw);
+  width: clamp(150px, 34vw, 440px);
 }
 .welcome > div {
   width: min(520px, 100%);
@@ -20,7 +20,8 @@
 }
 .welcome h1 {
   margin: 0;
-  font-size: 88px;
+  /* "Caanário" ocupa uns 4,3 tamanhos de letra: nunca passa da tela */
+  font-size: clamp(40px, 17vw, 88px);
   line-height: 1;
   color: var(--brand);
 }
@@ -28,10 +29,10 @@
   margin: 0;
 }
 .welcome .slogan {
-  font-size: 34px;
+  font-size: clamp(24px, 7vw, 34px);
 }
 .welcome .note {
-  font-size: 22px;
+  font-size: clamp(18px, 5vw, 22px);
   color: var(--mute);
 }
 .welcome .primary,
@@ -45,8 +46,8 @@
   flex-direction: row;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 48px;
-  padding: 48px;
+  gap: clamp(24px, 5vw, 48px);
+  padding: clamp(16px, 5vw, 48px);
 }
 .pick-grid .options {
   width: min(400px, 100%);
@@ -87,7 +88,8 @@
   color: var(--mute);
 }
 .preview {
-  flex: 1 1 480px;
+  flex: 1 1 min(480px, 100%);
+  min-width: 0;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 10px;
@@ -113,4 +115,17 @@
 main.welcome,
 main.pick-grid {
   max-width: none;
+}
+@media (max-width: 640px) {
+  .preview {
+    gap: 4px;
+    padding: 8px;
+    border-width: 6px;
+    border-radius: 18px;
+  }
+  .preview .cell {
+    height: 56px;
+    border-width: 2px;
+    border-radius: 8px;
+  }
 }

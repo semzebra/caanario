@@ -7,7 +7,7 @@ const sentence = (page: Page) =>
 
 test.beforeEach(async ({ page }) => {
   await recordSpeech(page);
-  await page.goto('/');
+  await page.goto('./');
 });
 
 test('monta uma frase passando por uma pasta e fala tudo', async ({ page }) => {
@@ -93,12 +93,14 @@ test('ajustes e código continuam depois de reabrir', async ({ page }) => {
 });
 
 test('quem usava a v0.1 com 18 figuras continua com 18', async ({ browser }) => {
-  const page = await (await browser.newContext({ baseURL: 'http://localhost:4273' })).newPage();
+  const page = await (
+    await browser.newContext({ baseURL: 'http://localhost:4273/app/' })
+  ).newPage();
   await recordSpeech(page);
   await page.addInitScript(() =>
     localStorage.setItem('curio:settings', '{"mode":"all","pin":"1234"}'),
   );
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.locator('.grid .cell')).toHaveCount(18);
 });
 

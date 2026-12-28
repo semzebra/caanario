@@ -10,7 +10,8 @@ export default defineConfig({
   // caminhos relativos: o app funciona em qualquer subpasta de uma hospedagem estática
   base: './',
   // sintaxe aceita por Chrome 87+ e Safari 14+: celulares Android mais antigos ainda abrem
-  build: { target: ['chrome87', 'safari14', 'firefox78'] },
+  // o app vive em /app/; a raiz do domínio é a página de apresentação (pasta site/)
+  build: { target: ['chrome87', 'safari14', 'firefox78'], outDir: 'dist/app' },
   plugins: [
     react(),
     VitePWA({
